@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Festa do Gustavo - 15 Anos</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #000000, #d90000);
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    header {
+      text-align: center;
+      padding: 20px;
+      background: #111;
+      border-bottom: 3px solid #f0c54b;
+    }
+    header h1 {
+      font-size: 2.2rem;
+      margin: 0;
+      color: #f0c54b;
+      text-shadow: 2px 2px 5px #000;
+    }
+    header h2 {
+      margin: 10px 0 0;
+      font-weight: normal;
+      color: #ff4d4d;
+    }
+    main {
+      flex: 1;
+      padding: 20px;
+    }
+    .list-section {
+      max-width: 600px;
+      margin: auto;
+      background: rgba(0, 0, 0, 0.6);
+      padding: 15px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px #000;
+    }
+    .list-section h3 {
+      text-align: center;
+      margin-bottom: 15px;
+      color: #f0c54b;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    li {
+      background: #222;
+      margin: 8px 0;
+      padding: 12px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    li span {
+      font-weight: bold;
+    }
+    li button {
+      background: #28a745;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 6px;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    li button:hover {
+      background: #218838;
+    }
+    li.present {
+      background: #144d14;
+      color: #f0c54b;
+    }
+    footer {
+      text-align: center;
+      padding: 10px;
+      background: #111;
+      border-top: 3px solid #f0c54b;
+      font-size: 0.9rem;
+    }
+    #counter {
+      text-align: center;
+      margin: 10px 0;
+      font-size: 1.1rem;
+      color: #f0c54b;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🎉 Festa de 15 Anos do Gustavo 🎉</h1>
+    <h2>🔥 Tema: Flamengo 🔴⚫</h2>
+  </header>
+
+  <main>
+    <p id="counter">✅ Convidados confirmados: 0</p>
+
+    <section class="list-section">
+      <h3>📋 Lista de Convidados</h3>
+      <ul id="guestList"></ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>⚽ Desenvolvido especialmente para o aniversário de Gustavo</p>
+  </footer>
+
+  <script>
+    // Lista de convidados
+    const convidados = [
+      "Cauâ",
+      "Jotah",
+      "Felipe Soares",
+      "Felipe P.",
+      "Manuela",
+      "Manuela Aparecida",
+      "Manuela Gianotti",
+      "Mirela",
+      "Vitoria",
+      "Gabriela",
+      "Otavio",
+      "Rhianna",
+      "Nicolas",
+      "Samuel Reis",
+      "Pedro Henrique",
+      "Tonnim",
+      "Fael",
+      "Manuela Cristina",
+      "Luiz Henrique",
+      "Luis Fernando Machado",
+      "Luis Fernando Ferreira",
+      "Pedro E.",
+      "Mel",
+      "Pablo"
+    ];
+
+    let confirmedCount = 0;
+
+    // Carregar confirmados salvos
+    let confirmadosSalvos = JSON.parse(localStorage.getItem("confirmados")) || [];
+
+    // Atualizar contador
+    function updateCounter() {
+      document.getElementById("counter").textContent =
+        "✅ Convidados confirmados: " + confirmedCount;
+    }
+
+    // Renderizar lista
+    function renderList() {
+      const ul = document.getElementById("guestList");
+      ul.innerHTML = "";
+      confirmedCount = 0;
+
+      convidados.forEach(nome => {
+        const li = document.createElement("li");
+        const span = document.createElement("span");
+        span.textContent = nome;
+
+        if (confirmadosSalvos.includes(nome)) {
+          li.classList.add("present");
+          span.textContent += " ✅";
+          confirmedCount++;
+        } else {
+          const btn = document.createElement("button");
+          btn.textContent = "Confirmar Presença";
+          btn.onclick = () => {
+            li.classList.add("present");
+            btn.remove();
+            span.textContent += " ✅";
+            confirmedCount++;
+            confirmadosSalvos.push(nome);
+            localStorage.setItem("confirmados", JSON.stringify(confirmadosSalvos));
+            updateCounter();
+          };
+          li.appendChild(btn);
+        }
+
+        li.prepend(span);
+        ul.appendChild(li);
+      });
+
+      updateCounter();
+    }
+
+    renderList();
+  </script>
+</body>
+</html>
